@@ -1,0 +1,3 @@
+#### Resources
+
+- https://www.geeksforgeeks.org/c/variadic-functions-in-c/
