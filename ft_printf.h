@@ -17,6 +17,6 @@
 #include <stdarg.h>
 
 // int	ft_printf(const char *format, ...);
-int	ft_printf(char *str);
+int	ft_printf(char *str, char c);
 
 #endif

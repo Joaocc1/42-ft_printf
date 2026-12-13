@@ -30,7 +30,7 @@ static int ft_strlen(char *str)
 	return (i);
 }
 
-int	ft_printf(char *str)
+int	ft_printf(char *str, char c)
 {
 	int	len;
 	int	i;
@@ -39,6 +39,11 @@ int	ft_printf(char *str)
 	i = 0;
 	while (i < len)
 	{
+		if (str[i] == '%')
+		{
+			write(1, &c, 1);
+			i += 2;
+		}
 		write(1, &str[i], 1);
 		i++;
 	}
@@ -49,13 +54,14 @@ int	ft_printf(char *str)
 #include <stdio.h>
 int	main(void)
 {
-	char *string = "Hello World";
+	// char	*string = "Hello World";
+	char	c = 'V';
 
 	// ft_printf
-	ft_printf(string);
-	ft_printf("\n");
+	ft_printf("Char: %c, well done!", c);
+	ft_printf("\n", c);
 	// original function
-	printf(string);
+	printf("Char: %c, well done!", c);
 	printf("\n");
 
 	return (0);
