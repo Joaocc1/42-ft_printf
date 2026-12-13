@@ -6,7 +6,8 @@ _This project has been created as part of the 42 curriculum by jpires-c_
 
 
 #### Resources
-- https://www.geeksforgeeks.org/c/variadic-functions-in-c/
+- (Variadic function in C)[https://www.geeksforgeeks.org/c/variadic-functions-in-c/]
+- (Video tutorial explaining use of variable arguments)[https://www.youtube.com/watch?v=3iX9a_l9W9Y]
 
 
 #### AI usage

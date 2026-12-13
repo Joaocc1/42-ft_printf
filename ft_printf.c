@@ -12,13 +12,7 @@
 
 #include "ft_printf.h"
 
-// int	ft_printf(const char *format, ...)
-// {
-// 	va_list args;
-//
-// }
-
-static int ft_strlen(char *str)
+static int ft_strlen(const char *str)
 {
 	int	i;
 
@@ -30,23 +24,28 @@ static int ft_strlen(char *str)
 	return (i);
 }
 
-int	ft_printf(char *str, char c)
+int	ft_printf(const char *format, ...)
 {
-	int	len;
-	int	i;
+	va_list	args;
+	int		len;
+	int		i;
+	char	temp;
 
-	len = ft_strlen(str);
+	va_start(args, format);
+	len = ft_strlen(format);
 	i = 0;
 	while (i < len)
 	{
-		if (str[i] == '%')
+		if (format[i] == '%')
 		{
-			write(1, &c, 1);
+			temp = va_arg(args, int);
+			write(1, &temp, 1);
 			i += 2;
 		}
-		write(1, &str[i], 1);
+		write(1, &format[i], 1);
 		i++;
 	}
+	va_end(args);
 	return (i);
 }
 
@@ -55,13 +54,15 @@ int	ft_printf(char *str, char c)
 int	main(void)
 {
 	// char	*string = "Hello World";
-	char	c = 'V';
+	char	char1 = 'a';
+	char	char2 = 'b';
+	char	char3 = 'c';
 
 	// ft_printf
-	ft_printf("Char: %c, well done!", c);
-	ft_printf("\n", c);
+	ft_printf("Chars: %c, %c, %c, well done!", char1, char2, char3);
+	ft_printf("\n");
 	// original function
-	printf("Char: %c, well done!", c);
+	printf("Chars: %c, %c, %c, well done!", char1, char2, char3);
 	printf("\n");
 
 	return (0);
