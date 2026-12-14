@@ -57,12 +57,15 @@ int	main(void)
 	char	char1 = 'a';
 	char	char2 = 'b';
 	char	char3 = 'c';
+	int		a = 97;
 
+	write(1, &a, 1);
+	write(1, "\n", 1);
 	// ft_printf
 	ft_printf("Chars: %c, %c, %c, well done!", char1, char2, char3);
 	ft_printf("\n");
 	// original function
-	printf("Chars: %c, %c, %c, well done!", char1, char2, char3);
+	printf("Chars: %d, %d, %d, well done!", char1, char2, char3);
 	printf("\n");
 
 	return (0);
