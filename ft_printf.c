@@ -6,7 +6,7 @@
 /*   By: jpires-c <jpires-c@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 16:43:47 by jpires-c          #+#    #+#             */
-/*   Updated: 2026/12/17 19:42:38 by jpires-c         ###   ########.fr       */
+/*   Updated: 2026/12/17 19:54:12 by jpires-c         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,14 +96,6 @@ int	ft_printf(const char *format, ...)
 
 // refactor value that ft_printf returns to input size of all
 
-// • %c Prints a single character.
-// • %s Prints a string (as defined by the common C convention).
-// • %p The void * pointer argument has to be printed in hexadecimal format.
-// • %d Prints a decimal (base 10) number.
-// • %i Prints an integer in base 10.
-// • %u Prints an unsigned decimal (base 10) number.
-// • %x Prints a number in hexadecimal (base 16) lowercase format.
-// • %X Prints a number in hexadecimal (base 16) uppercase format.
 // • %c Prints a single character.
 // • %s Prints a string (as defined by the common C convention).
 // • %p The void * pointer argument has to be printed in hexadecimal format.
