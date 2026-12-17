@@ -6,7 +6,7 @@
 /*   By: jpires-c <jpires-c@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 16:43:47 by jpires-c          #+#    #+#             */
-/*   Updated: 2026/12/17 19:54:12 by jpires-c         ###   ########.fr       */
+/*   Updated: 2026/12/17 19:55:35 by jpires-c         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -110,7 +110,6 @@ int	ft_printf(const char *format, ...)
 #include <stdio.h>
 int	main(void)
 {
-	// char	*string = "Hello World";
 	char	char1 = 'a';
 	char	char2 = 'b';
 	char	char3 = 'c';
