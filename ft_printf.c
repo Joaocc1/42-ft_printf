@@ -11,6 +11,7 @@
 /* ************************************************************************** */
 
 #include "ft_printf.h"
+#include <stddef.h>
 #include <stdlib.h>
 
 static int ft_strlen(const char *str)
@@ -83,8 +84,23 @@ static char	ft_base16(unsigned long n, char char_case)
 	upper_base = "0123456789ABCDEF";
 	if (char_case == 'l')
 		return (lower_base[n % 16]);
-	else
+	else if (char_case == 'u')
 		return (upper_base[n % 16]);
+	else
+		return ('\0');
+}
+
+static size_t	ft_hexlen(unsigned long n)
+{
+	size_t	count;
+
+	count = 0;
+	while(n > 0)
+	{
+		count++;
+		n = n / 16;
+	}
+	return (count);
 }
 
 static void	ft_putpointer(unsigned long n)
@@ -104,6 +120,27 @@ static void	ft_putpointer(unsigned long n)
 	hex[0] = '0';
 	hex[1] = 'x';
 	hex[8] = '\0';
+	ft_putstr(hex);
+	free(hex);
+}
+
+static void	ft_puthex(unsigned long n, char base_case)
+{
+	size_t	numlen;
+	size_t	i;
+	char	*hex;
+
+	numlen = ft_hexlen(n);
+	i = numlen;
+	hex = malloc(numlen);
+	if (!hex)
+		return ;
+	while(n > 0)
+	{
+		hex[--i] = ft_base16(n, base_case);
+		n = n / 16;
+	}
+	hex[numlen] = '\0';
 	ft_putstr(hex);
 	free(hex);
 }
@@ -131,7 +168,10 @@ int	ft_printf(const char *format, ...)
 				ft_putunsigned(va_arg(args, unsigned int));
 			if (format[i + 1] == 'p')
 				ft_putpointer(va_arg(args, unsigned long));
-
+			if (format[i + 1] == 'x')
+				ft_puthex(va_arg(args, unsigned long), 'l');
+			if (format[i + 1] == 'X')
+				ft_puthex(va_arg(args, unsigned long), 'u');
 			if (format[i + 1] == '%')
 				ft_putchar('%');
 			i += 2;
@@ -171,6 +211,10 @@ int	main(void)
 
 	ft_printf("%p\n", str);
 	printf("%p\n", str);
+
+	ft_printf("%x\n", 255);
+	ft_printf("%X\n", 255);
+	ft_printf("%x\n", 4096);
 
 	return (0);
 }
