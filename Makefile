@@ -2,7 +2,7 @@ NAME	= libftprintf.a
 CC		= cc
 CFLAGS	= -Wall -Wextra -Werror
 
-FILES	= ft_printf.c
+FILES	= ft_printf.c aux_fns.c put_fns.c
 OBJS	= $(FILES:.c=.o)
 
 all: $(NAME)
