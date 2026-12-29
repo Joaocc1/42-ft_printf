@@ -12,65 +12,64 @@
 
 #include "ft_printf.h"
 
-static int ft_strlen(const char *str)
+static int	ft_putchar(char c)
 {
-	int	i;
-
-	i = 0;
-	while (str[i] != '\0')
-		i++;
-	return (i);
+	return (write(1, &c, 1));
 }
 
-static void	ft_putchar(char c)
-{
-	write(1, &c, 1);
-}
-
-static void	ft_putstr(char * str)
+static int	ft_putstr(char *str)
 {
 	int	i;
 
 	i = 0;
 	if (str[i] == '\0')
-		return ;
+		return (0);
 	while (str[i] != '\0')
 	{
-		ft_putchar(str[i]);
+		write(1, &str[i], 1);
 		i++;
 	}
+	return (i);
 }
 
-static void	ft_putnbr(int n)
+static int	ft_putnbr(int n)
 {
+	int	count;
+
+	count = 0;
 	if (n == -2147483648)
-		ft_putstr("-2147483648");
+		return (ft_putstr("-2147483648"));
 	else
 	{
 		if (n < 0)
 		{
-			ft_putchar('-');
+			count += ft_putchar('-');
 			n *= -1;
 		}
 		if (n >= 0 && n <= 9)
-			ft_putchar(n + '0');
+			count += ft_putchar(n + '0');
 		if (n > 9)
 		{
-			ft_putnbr(n / 10);
-			ft_putnbr(n % 10);
+			count += ft_putnbr(n / 10);
+			count += ft_putnbr(n % 10);
 		}
 	}
+	return (count);
 }
 
-static void	ft_putunsigned(unsigned int n)
+static int	ft_putunsigned(unsigned int n)
 {
+	int	count;
+
+	count = 0;
 	if (n <= 9)
-		ft_putchar(n + '0');
+		count += ft_putchar(n + '0');
 	if (n > 9)
 	{
-		ft_putunsigned(n / 10);
-		ft_putunsigned(n % 10);
+		count += ft_putunsigned(n / 10);
+		count += ft_putunsigned(n % 10);
 	}
+	return (count);
 }
 
 static char	ft_base16(unsigned long n, char char_case)
@@ -101,15 +100,18 @@ static size_t	ft_hexlen(unsigned long n)
 	return (count);
 }
 
-static void	ft_putpointer(unsigned long n)
+static size_t	ft_putpointer(unsigned long n)
 {
 	char	*hex;
-	int		i;
+	size_t	i;
+	size_t	len;
+	int		count;
 
-	hex = malloc(9);
+	len = ft_hexlen(n) + 2;
+	hex = malloc(len + 1);
 	if (!hex)
-		return ;
-	i = 8;
+		return (-1);
+	i = len;
 	while(n > 2)
 	{
 		hex[--i] = ft_base16(n, 'l');
@@ -117,73 +119,84 @@ static void	ft_putpointer(unsigned long n)
 	}
 	hex[0] = '0';
 	hex[1] = 'x';
-	hex[8] = '\0';
-	ft_putstr(hex);
+	hex[len] = '\0';
+	count = ft_putstr(hex);
 	free(hex);
+	return (count);
 }
 
-static void	ft_puthex(unsigned long n, char base_case)
+static int	ft_puthex(unsigned long n, char base_case)
 {
 	size_t	numlen;
 	size_t	i;
 	char	*hex;
+	int		count;
 
 	numlen = ft_hexlen(n);
 	i = numlen;
 	hex = malloc(numlen);
 	if (!hex)
-		return ;
+		return (-1);
 	while(n > 0)
 	{
 		hex[--i] = ft_base16(n, base_case);
 		n = n / 16;
 	}
 	hex[numlen] = '\0';
-	ft_putstr(hex);
+	count = ft_putstr(hex);
 	free(hex);
+	return (count);
 }
 
-void	ft_process_format(char format_type, va_list args)
+int	ft_process_format(char format_type, va_list args)
 {
 	if (format_type == 'c')
-		ft_putchar(va_arg(args, int));
-	if (format_type == 's')
-		ft_putstr(va_arg(args, char *));
-	if (format_type == 'd' || format_type == 'i')
-		ft_putnbr(va_arg(args, int));
-	if (format_type == 'u')
-		ft_putunsigned(va_arg(args, unsigned int));
-	if (format_type == 'p')
-		ft_putpointer(va_arg(args, unsigned long));
-	if (format_type == 'x')
-		ft_puthex(va_arg(args, unsigned long), 'l');
-	if (format_type == 'X')
-		ft_puthex(va_arg(args, unsigned long), 'u');
-	if (format_type == '%')
-		ft_putchar('%');
+		return (ft_putchar(va_arg(args, int)));
+	else if (format_type == 's')
+		return (ft_putstr(va_arg(args, char *)));
+	else if (format_type == 'd' || format_type == 'i')
+		return (ft_putnbr(va_arg(args, int)));
+	else if (format_type == 'u')
+		return (ft_putunsigned(va_arg(args, unsigned int)));
+	else if (format_type == 'p')
+		return (ft_putpointer(va_arg(args, unsigned long)));
+	else if (format_type == 'x')
+		return (ft_puthex(va_arg(args, unsigned long), 'l'));
+	else if (format_type == 'X')
+		return (ft_puthex(va_arg(args, unsigned long), 'u'));
+	else if (format_type == '%')
+		return (ft_putchar('%'));
+	else
+		return (-1);
 }
 
 int	ft_printf(const char *format, ...)
 {
 	va_list	args;
-	int		len;
-	int		i;
+	int	i;
+	int	chars;
+	int	format_chars;
 
 	va_start(args, format);
-	len = ft_strlen(format);
 	i = 0;
-	while (i < len)
+	chars = 0;
+	while (format[i] != '\0')
 	{
 		if (format[i] == '%' && format[i + 1])
 		{
-			ft_process_format(format[i + 1], args);
-			i += 2;
+			format_chars = ft_process_format(format[i + 1], args);
+			if (format_chars >= 0)
+				chars += format_chars;
+			else
+				return (chars);
+			i++;
 		}
-		ft_putchar(format[i]);
+		else
+			chars += ft_putchar(format[i]);
 		i++;
 	}
 	va_end(args);
-	return (i);
+	return (chars);
 }
 
 // <=============== TODO =========================>
@@ -197,7 +210,7 @@ int	ft_printf(const char *format, ...)
 int	main(void)
 {
 	// char			character = 'a';
-	char			*str  = "Hello World";
+	// char			*str  = "Hello World";
 	// char			*str_null  = NULL;
 	// int				number = -123;
 
@@ -205,15 +218,22 @@ int	main(void)
 	// printf("   %s = char: %c; string: %s; digit: %d; int: %i; percent sign: %%;)\n", ogprintf, character, str, number, number);
 
 	// unsigned number
-	ft_printf("ft_printf:\n - unsigned number => %u\n - unsigned -1 => %u\n - zero => %u\n", 4294967294, -1, 0);
-	ft_printf("printf:\n - unsigned number => %u\n - unsigned -1 => %u\n - zero => %u\n", 4294967294, -1, 0);
+	// ft_printf("ft_printf:\n - unsigned number => %u\n - unsigned -1 => %u\n - zero => %u\n", 4294967294, -1, 0);
+	// ft_printf("printf:\n - unsigned number => %u\n - unsigned -1 => %u\n - zero => %u\n", 4294967294, -1, 0);
+	//
+	// ft_printf("%p\n", str);
+	// printf("%p\n", str);
+	//
+	// ft_printf("%x\n", 255);
+	// ft_printf("%X\n", 255);
+	// ft_printf("%x\n", 4096);
 
-	ft_printf("%p\n", str);
-	printf("%p\n", str);
-
-	ft_printf("%x\n", 255);
-	ft_printf("%X\n", 255);
-	ft_printf("%x\n", 4096);
+	int	ftcount;
+	int	count;
+	ftcount = ft_printf("%x\n", 255);
+	ft_printf("%i\n", ftcount);
+	count = printf("%x\n", 255);
+	printf("%i\n", count);
 
 	return (0);
 }
