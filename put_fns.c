@@ -1,0 +1,90 @@
+
+#include "ft_printf.h"
+
+int	ft_putchar(char c)
+{
+	return (write(1, &c, 1));
+}
+
+int	ft_putstr(char *str)
+{
+	int	i;
+
+	i = 0;
+	if (str[i] == '\0')
+		return (0);
+	while (str[i] != '\0')
+	{
+		write(1, &str[i], 1);
+		i++;
+	}
+	return (i);
+}
+
+int	ft_putnbr(int n)
+{
+	int	count;
+
+	count = 0;
+	if (n == -2147483648)
+		return (ft_putstr("-2147483648"));
+	else
+	{
+		if (n < 0)
+		{
+			count += ft_putchar('-');
+			n *= -1;
+		}
+		if (n >= 0 && n <= 9)
+			count += ft_putchar(n + '0');
+		if (n > 9)
+		{
+			count += ft_putnbr(n / 10);
+			count += ft_putnbr(n % 10);
+		}
+	}
+	return (count);
+}
+
+int	ft_putunsigned(unsigned int n)
+{
+	int	count;
+
+	count = 0;
+	if (n <= 9)
+		count += ft_putchar(n + '0');
+	if (n > 9)
+	{
+		count += ft_putunsigned(n / 10);
+		count += ft_putunsigned(n % 10);
+	}
+	return (count);
+}
+
+int	ft_puthex(unsigned long n, char base_case, char ispointer)
+{
+	size_t	numlen;
+	size_t	i;
+	char	*hex;
+	int		count;
+
+	if (n == 0)
+		return (ft_putchar('0'));
+	numlen = ft_hexlen(n);
+	hex = malloc(numlen + 1);
+	if (!hex)
+		return (-1);
+	i = numlen;
+	while(n > 0)
+	{
+		hex[--i] = ft_base16(n, base_case);
+		n = n / 16;
+	}
+	hex[numlen] = '\0';
+	count = 0;
+	if (ispointer == 'y')
+		count += ft_putstr("0x");
+	count += ft_putstr(hex);
+	free(hex);
+	return (count);
+}
