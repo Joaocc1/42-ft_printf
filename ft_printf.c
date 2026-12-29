@@ -128,7 +128,7 @@ static int	ft_puthex(unsigned long n, char base_case, char ispointer)
 	return (count);
 }
 
-int	ft_process_format(char format_type, va_list args)
+static int	ft_process_format(char format_type, va_list args)
 {
 	if (format_type == 'c')
 		return (ft_putchar(va_arg(args, int)));
