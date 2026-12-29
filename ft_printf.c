@@ -100,7 +100,7 @@ static size_t	ft_hexlen(unsigned long n)
 	return (count);
 }
 
-static size_t	ft_putpointer(unsigned long n)
+static int	ft_putpointer(unsigned long n)
 {
 	char	*hex;
 	size_t	i;
