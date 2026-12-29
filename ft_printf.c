@@ -11,8 +11,6 @@
 /* ************************************************************************** */
 
 #include "ft_printf.h"
-#include <stddef.h>
-#include <stdlib.h>
 
 static int ft_strlen(const char *str)
 {
@@ -145,6 +143,26 @@ static void	ft_puthex(unsigned long n, char base_case)
 	free(hex);
 }
 
+void	ft_process_format(char format_type, va_list args)
+{
+	if (format_type == 'c')
+		ft_putchar(va_arg(args, int));
+	if (format_type == 's')
+		ft_putstr(va_arg(args, char *));
+	if (format_type == 'd' || format_type == 'i')
+		ft_putnbr(va_arg(args, int));
+	if (format_type == 'u')
+		ft_putunsigned(va_arg(args, unsigned int));
+	if (format_type == 'p')
+		ft_putpointer(va_arg(args, unsigned long));
+	if (format_type == 'x')
+		ft_puthex(va_arg(args, unsigned long), 'l');
+	if (format_type == 'X')
+		ft_puthex(va_arg(args, unsigned long), 'u');
+	if (format_type == '%')
+		ft_putchar('%');
+}
+
 int	ft_printf(const char *format, ...)
 {
 	va_list	args;
@@ -156,24 +174,9 @@ int	ft_printf(const char *format, ...)
 	i = 0;
 	while (i < len)
 	{
-		if (format[i] == '%')
+		if (format[i] == '%' && format[i + 1])
 		{
-			if (format[i + 1] == 'c')
-				ft_putchar(va_arg(args, int));
-			if (format[i + 1] == 's')
-				ft_putstr(va_arg(args, char *));
-			if (format[i + 1] == 'd' || format[i + 1] == 'i')
-				ft_putnbr(va_arg(args, int));
-			if (format[i + 1] == 'u')
-				ft_putunsigned(va_arg(args, unsigned int));
-			if (format[i + 1] == 'p')
-				ft_putpointer(va_arg(args, unsigned long));
-			if (format[i + 1] == 'x')
-				ft_puthex(va_arg(args, unsigned long), 'l');
-			if (format[i + 1] == 'X')
-				ft_puthex(va_arg(args, unsigned long), 'u');
-			if (format[i + 1] == '%')
-				ft_putchar('%');
+			ft_process_format(format[i + 1], args);
 			i += 2;
 		}
 		ft_putchar(format[i]);
@@ -189,10 +192,6 @@ int	ft_printf(const char *format, ...)
 
 // refactor value that ft_printf returns to input size of all (if pointer value is NULL implement that return value as NULL)
 
-// • %p The void * pointer argument has to be printed in hexadecimal format.
-// • %x Prints a number in hexadecimal (base 16) lowercase format.
-// • %X Prints a number in hexadecimal (base 16) uppercase format.
-
 // <============== TESTING =======================>
 #include <stdio.h>
 int	main(void)
@@ -206,8 +205,8 @@ int	main(void)
 	// printf("   %s = char: %c; string: %s; digit: %d; int: %i; percent sign: %%;)\n", ogprintf, character, str, number, number);
 
 	// unsigned number
-	ft_printf("ft_printf:\n - unsigned number => %u\n - unsigned -1 => %u\n - zero => %u\n", 4294967295, -1, 0);
-	ft_printf("   printf:\n - unsigned number => %u\n - unsigned -1 => %u\n - zero => %u\n", 4294967294, -1, 0);
+	ft_printf("ft_printf:\n - unsigned number => %u\n - unsigned -1 => %u\n - zero => %u\n", 4294967294, -1, 0);
+	ft_printf("printf:\n - unsigned number => %u\n - unsigned -1 => %u\n - zero => %u\n", 4294967294, -1, 0);
 
 	ft_printf("%p\n", str);
 	printf("%p\n", str);
