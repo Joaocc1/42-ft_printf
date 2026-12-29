@@ -100,50 +100,30 @@ static size_t	ft_hexlen(unsigned long n)
 	return (count);
 }
 
-static int	ft_putpointer(unsigned long n)
-{
-	char	*hex;
-	size_t	i;
-	size_t	len;
-	int		count;
-
-	len = ft_hexlen(n) + 2;
-	hex = malloc(len + 1);
-	if (!hex)
-		return (-1);
-	i = len;
-	while(n > 2)
-	{
-		hex[--i] = ft_base16(n, 'l');
-		n = n / 16;
-	}
-	hex[0] = '0';
-	hex[1] = 'x';
-	hex[len] = '\0';
-	count = ft_putstr(hex);
-	free(hex);
-	return (count);
-}
-
-static int	ft_puthex(unsigned long n, char base_case)
+static int	ft_puthex(unsigned long n, char base_case, char ispointer)
 {
 	size_t	numlen;
 	size_t	i;
 	char	*hex;
 	int		count;
 
+	if (n == 0)
+		return (ft_putchar('0'));
 	numlen = ft_hexlen(n);
-	i = numlen;
-	hex = malloc(numlen);
+	hex = malloc(numlen + 1);
 	if (!hex)
 		return (-1);
+	i = numlen;
 	while(n > 0)
 	{
 		hex[--i] = ft_base16(n, base_case);
 		n = n / 16;
 	}
 	hex[numlen] = '\0';
-	count = ft_putstr(hex);
+	count = 0;
+	if (ispointer == 'y')
+		count += ft_putstr("0x");
+	count += ft_putstr(hex);
 	free(hex);
 	return (count);
 }
@@ -159,11 +139,11 @@ int	ft_process_format(char format_type, va_list args)
 	else if (format_type == 'u')
 		return (ft_putunsigned(va_arg(args, unsigned int)));
 	else if (format_type == 'p')
-		return (ft_putpointer(va_arg(args, unsigned long)));
+		return (ft_puthex(va_arg(args, unsigned long), 'l', 'y'));
 	else if (format_type == 'x')
-		return (ft_puthex(va_arg(args, unsigned long), 'l'));
+		return (ft_puthex(va_arg(args, unsigned long), 'l', 'n'));
 	else if (format_type == 'X')
-		return (ft_puthex(va_arg(args, unsigned long), 'u'));
+		return (ft_puthex(va_arg(args, unsigned long), 'u', 'n'));
 	else if (format_type == '%')
 		return (ft_putchar('%'));
 	else
@@ -230,9 +210,9 @@ int	main(void)
 
 	int	ftcount;
 	int	count;
-	ftcount = ft_printf("%x\n", 255);
+	ftcount = ft_printf("%x\n", -1);
 	ft_printf("%i\n", ftcount);
-	count = printf("%x\n", 255);
+	count = printf("%x\n", -1);
 	printf("%i\n", count);
 
 	return (0);
