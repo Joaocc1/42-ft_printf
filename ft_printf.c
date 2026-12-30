@@ -25,13 +25,27 @@ static int	ft_process_format(char format_type, va_list args)
 	else if (format_type == 'p')
 		return (ft_puthex(va_arg(args, unsigned long), 'l', 'y'));
 	else if (format_type == 'x')
-		return (ft_puthex(va_arg(args, unsigned long), 'l', 'n'));
+		return (ft_puthex(va_arg(args, unsigned int), 'l', 'n'));
 	else if (format_type == 'X')
-		return (ft_puthex(va_arg(args, unsigned long), 'u', 'n'));
+		return (ft_puthex(va_arg(args, unsigned int), 'u', 'n'));
 	else if (format_type == '%')
 		return (ft_putchar('%'));
 	else
 		return (-1);
+}
+
+static int	ft_process_char(const char *format, int *i, va_list args)
+{
+	int	result;
+
+	if (format[*i] == '%' && format[*i + 1])
+	{
+		result = ft_process_format(format[*i + 1], args);
+		(*i)++;
+		return (result);
+	}
+	else
+		return (ft_putchar(format[*i]));
 }
 
 int	ft_printf(const char *format, ...)
@@ -46,17 +60,14 @@ int	ft_printf(const char *format, ...)
 	chars = 0;
 	while (format[i] != '\0')
 	{
-		if (format[i] == '%' && format[i + 1])
-		{
-			format_chars = ft_process_format(format[i + 1], args);
-			if (format_chars >= 0)
-				chars += format_chars;
-			else
-				return (chars);
-			i++;
-		}
+		format_chars = ft_process_char(format, &i, args);
+		if (format_chars >= 0)
+			chars += format_chars;
 		else
-			chars += ft_putchar(format[i]);
+		{
+			va_end(args);
+			return (-1);
+		}
 		i++;
 	}
 	va_end(args);
