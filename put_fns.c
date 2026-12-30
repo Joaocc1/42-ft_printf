@@ -1,3 +1,14 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_printf.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: jpires-c <jpires-c@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/09 16:43:47 by jpires-c          #+#    #+#             */
+/*   Updated: 2026/12/17 19:55:35 by jpires-c         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #include "ft_printf.h"
 
@@ -63,24 +74,24 @@ int	ft_putunsigned(unsigned int n)
 
 int	ft_puthex(unsigned long n, char base_case, char ispointer)
 {
-	size_t	numlen;
 	size_t	i;
-	char	*hex;
 	int		count;
+	char	*hex;
 
-	if (n == 0)
+	if (n == 0 && ispointer == 'y')
+		return (ft_putstr("(nil)"));
+	if (n == 0 && ispointer != 'y')
 		return (ft_putchar('0'));
-	numlen = ft_hexlen(n);
-	hex = malloc(numlen + 1);
+	i = ft_hexlen(n);
+	hex = ft_alloc(n);
 	if (!hex)
 		return (-1);
-	i = numlen;
-	while(n > 0)
+	hex[i] = '\0';
+	while (n > 0)
 	{
 		hex[--i] = ft_base16(n, base_case);
 		n = n / 16;
 	}
-	hex[numlen] = '\0';
 	count = 0;
 	if (ispointer == 'y')
 		count += ft_putstr("0x");

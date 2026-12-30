@@ -37,9 +37,9 @@ static int	ft_process_format(char format_type, va_list args)
 int	ft_printf(const char *format, ...)
 {
 	va_list	args;
-	int	i;
-	int	chars;
-	int	format_chars;
+	int		i;
+	int		chars;
+	int		format_chars;
 
 	va_start(args, format);
 	i = 0;
@@ -63,28 +63,15 @@ int	ft_printf(const char *format, ...)
 	return (chars);
 }
 
-// <=============== TODO =========================>
-//
-// implement the following
-
-// refactor value that ft_printf returns to input size of all (if pointer value is NULL implement that return value as NULL)
-
 // <============== TESTING =======================>
-#include <stdio.h>
-int	main(void)
-{
+// #include <stdio.h>
+// int	main(void)
+// {
 	// char			character = 'a';
 	// char			*str  = "Hello World";
 	// char			*str_null  = NULL;
 	// int				number = -123;
 
-	// ft_printf("%s = char: %c; string: %s; digit: %d; int: %i; percent sign: %%;)\n", ftprintf, character, str, number, number);
-	// printf("   %s = char: %c; string: %s; digit: %d; int: %i; percent sign: %%;)\n", ogprintf, character, str, number, number);
-
-	// unsigned number
-	// ft_printf("ft_printf:\n - unsigned number => %u\n - unsigned -1 => %u\n - zero => %u\n", 4294967294, -1, 0);
-	// ft_printf("printf:\n - unsigned number => %u\n - unsigned -1 => %u\n - zero => %u\n", 4294967294, -1, 0);
-	//
 	// ft_printf("%p\n", str);
 	// printf("%p\n", str);
 	//
@@ -92,12 +79,12 @@ int	main(void)
 	// ft_printf("%X\n", 255);
 	// ft_printf("%x\n", 4096);
 
-	int	ftcount;
-	int	count;
-	ftcount = ft_printf("%x\n", -1);
-	ft_printf("%i\n", ftcount);
-	count = printf("%x\n", -1);
-	printf("%i\n", count);
-
-	return (0);
-}
+// 	int	ftcount;
+// 	int	count;
+// 	ftcount = ft_printf("%x\n", -1);
+// 	ft_printf("%i\n", ftcount);
+// 	count = printf("%x\n", -1);
+// 	printf("%i\n", count);
+//
+// 	return (0);
+// }
