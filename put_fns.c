@@ -22,6 +22,8 @@ int	ft_putstr(char *str)
 	int	i;
 
 	i = 0;
+	if (!str)
+		return (ft_putstr("(null)"));
 	if (str[i] == '\0')
 		return (0);
 	while (str[i] != '\0')
@@ -36,6 +38,7 @@ int	ft_putstr(char *str)
 int	ft_putnbr(int n)
 {
 	int	count;
+	int	result;
 
 	count = 0;
 	if (n == -2147483648)
@@ -47,12 +50,12 @@ int	ft_putnbr(int n)
 			count += ft_putchar('-');
 			n *= -1;
 		}
-		if (n >= 0 && n <= 9)
-			count += ft_putchar(n + '0');
-		if (n > 9)
+		if (n >= 0)
 		{
-			count += ft_putnbr(n / 10);
-			count += ft_putnbr(n % 10);
+			result = ft_putunsigned((unsigned int)n);
+			if (result < 0)
+				return (-1);
+			count += result;
 		}
 	}
 	return (count);
@@ -61,16 +64,30 @@ int	ft_putnbr(int n)
 int	ft_putunsigned(unsigned int n)
 {
 	int	count;
+	int	result;
+	int	division;
+	int	modulo;
 
 	count = 0;
+	division = 0;
+	modulo = 0;
 	if (n <= 9)
-		count += ft_putchar(n + '0');
+	{
+		result = ft_putchar(n + '0');
+		if (result < 0)
+			return (-1);
+		count += result;
+	}
 	if (n > 9)
 	{
-		count += ft_putunsigned(n / 10);
-		count += ft_putunsigned(n % 10);
+		division = ft_putunsigned(n / 10);
+		if (division < 0)
+			return (-1);
+		modulo = ft_putunsigned(n % 10);
+		if (modulo < 0)
+			return (-1);
 	}
-	return (count);
+	return (count + division + modulo);
 }
 
 int	ft_puthex(unsigned long n, char base_case, char ispointer)

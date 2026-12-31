@@ -78,24 +78,93 @@ int	ft_printf(const char *format, ...)
 // #include <stdio.h>
 // int	main(void)
 // {
-	// char			character = 'a';
-	// char			*str  = "Hello World";
-	// char			*str_null  = NULL;
-	// int				number = -123;
-
-	// ft_printf("%p\n", str);
-	// printf("%p\n", str);
-	//
-	// ft_printf("%x\n", 255);
-	// ft_printf("%X\n", 255);
-	// ft_printf("%x\n", 4096);
-
-// 	int	ftcount;
-// 	int	count;
+// 	int		ftcount;
+// 	int		count;
+//
+// 	ft_printf("==== Testing %%c ====\n");
+// 	char	character = 'a';
+//
+// 	ft_printf("FT_PRINTF:\n");
+// 	ftcount = ft_printf("%c\n", character);
+// 	ft_printf("%i\n", ftcount);
+// 	ft_printf("PRINTF:\n");
+// 	count = printf("%c\n", character);
+// 	printf("%i\n\n", count);
+//
+//
+// 	ft_printf("==== Testing %%s ====\n");
+// 	char	*str  = NULL;
+//
+// 	ft_printf("FT_PRINTF:\n");
+// 	ftcount = ft_printf("%s\n", str);
+// 	ft_printf("%i\n", ftcount);
+// 	ft_printf("PRINTF:\n");
+// 	count = printf("%s\n", str);
+// 	printf("%i\n\n", count);
+//
+//
+// 	ft_printf("==== Testing %%p ====\n");
+// 	char	*ptr  = "Hello World";
+//
+// 	ft_printf("FT_PRINTF:\n");
+// 	ftcount = ft_printf("%p\n", ptr);
+// 	ft_printf("%i\n", ftcount);
+// 	ft_printf("PRINTF:\n");
+// 	count = printf("%p\n", ptr);
+// 	printf("%i\n\n", count);
+//
+// 	ft_printf("FT_PRINTF:\n");
+// 	ftcount = ft_printf("%p\n", NULL);
+// 	ft_printf("%i\n", ftcount);
+// 	ft_printf("PRINTF:\n");
+// 	count = printf("%p\n", NULL);
+// 	printf("%i\n\n", count);
+//
+//
+// 	ft_printf("==== Testing %%d & %%i ====\n");
+// 	int		num = -123;
+//
+// 	ft_printf("FT_PRINTF:\n");
+// 	ftcount = ft_printf("%d\n", num);
+// 	ft_printf("%i\n", ftcount);
+// 	ft_printf("PRINTF:\n");
+// 	count = printf("%d\n", num);
+// 	printf("%i\n\n", count);
+//
+//
+// 	ft_printf("==== Testing %%u ====\n");
+// 	int		unsign = -1;
+//
+// 	ft_printf("FT_PRINTF:\n");
+// 	ftcount = ft_printf("%u\n", unsign);
+// 	ft_printf("%i\n", ftcount);
+// 	ft_printf("PRINTF:\n");
+// 	count = printf("%u\n", unsign);
+// 	printf("%i\n\n", count);
+//
+//
+// 	ft_printf("==== Testing %%x & %%X ====\n");
+//
+// 	ft_printf("FT_PRINTF:\n");
+// 	ftcount = ft_printf("%x\n", 255);
+// 	ft_printf("%i\n", ftcount);
+// 	ft_printf("PRINTF:\n");
+// 	count = printf("%x\n", 255);
+// 	printf("%i\n\n", count);
+//
+// 	ft_printf("FT_PRINTF:\n");
+// 	ftcount = ft_printf("%x\n", 4096);
+// 	ft_printf("%i\n", ftcount);
+// 	ft_printf("PRINTF:\n");
+// 	count = printf("%x\n", 4096);
+// 	printf("%i\n\n", count);
+//
+// 	ft_printf("FT_PRINTF:\n");
 // 	ftcount = ft_printf("%x\n", -1);
 // 	ft_printf("%i\n", ftcount);
+// 	ft_printf("PRINTF:\n");
 // 	count = printf("%x\n", -1);
-// 	printf("%i\n", count);
+// 	printf("%i\n\n", count);
 //
 // 	return (0);
 // }
